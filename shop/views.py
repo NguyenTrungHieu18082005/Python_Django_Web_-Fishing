@@ -1,7 +1,9 @@
+from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models.functions import Coalesce
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import ContactForm
 from .models import Post, Product
 
 
@@ -53,3 +55,13 @@ def post_list(request):
 def post_detail(request, pk):
     post = get_object_or_404(Post, pk=pk)
     return render(request, 'blog_detail.html', {'post': post})
+
+
+def contact(request):
+    # Bấm "Liên hệ báo giá" ở trang chi tiết thì chọn sẵn sản phẩm đó
+    form = ContactForm(request.POST or None, initial={'product': request.GET.get('product')})
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Đã gửi liên hệ. Chúng tôi sẽ phản hồi sớm nhất!')
+        return redirect('shop:contact')
+    return render(request, 'connect.html', {'form': form})
