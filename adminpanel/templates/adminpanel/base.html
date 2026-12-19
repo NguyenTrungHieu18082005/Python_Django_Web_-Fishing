@@ -82,19 +82,22 @@
     <aside class="w-full md:w-[220px] shrink-0 py-2xl px-lg border-b md:border-b-0 md:border-r border-border flex flex-col items-center text-center gap-xl">
       <a href="{% url 'adminpanel:dashboard' %}" class="font-display text-[26px] leading-[34px] font-semibold text-on-surface">Quản trị</a>
 
+      {# Trang đang mở thì in đậm và gạch chân tên trên menu #}
+      {% with page_name=request.resolver_match.url_name %}
       <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg text-[18px] leading-[28px] text-primary">
-        <a href="{% url 'adminpanel:dashboard' %}">Tổng quan</a>
-        <a href="{% url 'adminpanel:product_list' %}">Sản phẩm</a>
-        <a href="{% url 'adminpanel:post_list' %}">Bài viết</a>
-        <a href="{% url 'adminpanel:contact_list' %}">Liên hệ</a>
+        <a href="{% url 'adminpanel:dashboard' %}" class="{% if page_name == 'dashboard' %}font-semibold underline underline-offset-4{% endif %}">Tổng quan</a>
+        <a href="{% url 'adminpanel:product_list' %}" class="{% if 'product' in page_name %}font-semibold underline underline-offset-4{% endif %}">Sản phẩm</a>
+        <a href="{% url 'adminpanel:post_list' %}" class="{% if 'post' in page_name %}font-semibold underline underline-offset-4{% endif %}">Bài viết</a>
+        <a href="{% url 'adminpanel:contact_list' %}" class="{% if 'contact' in page_name %}font-semibold underline underline-offset-4{% endif %}">Liên hệ</a>
         {% if user.is_superuser %}
-          <a href="{% url 'adminpanel:register' %}">Thêm quản trị viên</a>
+          <a href="{% url 'adminpanel:register' %}" class="{% if page_name == 'register' %}font-semibold underline underline-offset-4{% endif %}">Thêm quản trị viên</a>
         {% endif %}
         <form method="post" action="{% url 'adminpanel:logout' %}">
           {% csrf_token %}
           <button type="submit">Đăng xuất</button>
         </form>
       </nav>
+      {% endwith %}
     </aside>
 
     <main class="w-full max-w-[900px] min-w-0 mx-auto py-2xl px-lg md:px-xl flex flex-col items-start gap-xl text-left">

@@ -1,78 +1,44 @@
 {% extends 'adminpanel/base.html' %}
 {% block title %}Tổng quan{% endblock %}
+
 {% block content %}
+<h1 class="text-display-lg">Tổng quan</h1>
 
-        <!-- 1. Page title -->
-        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">
-          Tổng quan
-        </h1>
+<div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-lg">
+  <div>
+    <p class="text-display-lg">{{ product_count }}</p>
+    <p>Sản phẩm</p>
+  </div>
+  <div>
+    <p class="text-display-lg">{{ post_count }}</p>
+    <p>Bài viết</p>
+  </div>
+  <div>
+    <p class="text-display-lg">{{ pending_count }}</p>
+    <p>Liên hệ chưa xử lý</p>
+  </div>
+</div>
 
-        <!-- 2. One row of 3 plain numbers with labels -->
-        <section aria-label="Thống kê chung" class="w-full grid grid-cols-1 sm:grid-cols-3 gap-lg">
-          <div class="flex flex-col items-start gap-xs">
-            <span class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">24</span>
-            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sản phẩm</span>
-          </div>
+<h2 class="text-headline-md">Liên hệ mới nhất</h2>
 
-          <div class="flex flex-col items-start gap-xs">
-            <span class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">12</span>
-            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Bài viết</span>
-          </div>
-
-          <div class="flex flex-col items-start gap-xs">
-            <span class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">4</span>
-            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Liên hệ chưa xử lý</span>
-          </div>
-        </section>
-
-        <!-- 3. Liên hệ mới nhất -->
-        <section aria-labelledby="heading-lien-he-moi" class="w-full flex flex-col items-start gap-md">
-          <h2 id="heading-lien-he-moi" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
-            Liên hệ mới nhất
-          </h2>
-
-          <table class="w-full border-collapse border-t border-b border-border text-left">
-            <thead>
-              <tr class="border-b border-border">
-                <th scope="col" class="py-sm pr-lg font-label text-label-md text-on-surface" data-design-text-token="label-md">Họ tên</th>
-                <th scope="col" class="py-sm pr-lg font-label text-label-md text-on-surface" data-design-text-token="label-md">Số điện thoại</th>
-                <th scope="col" class="py-sm pr-lg font-label text-label-md text-on-surface" data-design-text-token="label-md">Ngày gửi</th>
-                <th scope="col" class="py-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Trạng thái</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-b border-border">
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface" data-design-text-token="body-md">Nguyễn Văn Minh</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0912 345 678</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">18/12/2026</td>
-                <td class="py-sm font-body text-body-md text-on-surface" data-design-text-token="body-md">Chưa xử lý</td>
-              </tr>
-              <tr class="border-b border-border">
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface" data-design-text-token="body-md">Trần Quốc Bảo</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0987 654 321</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">17/12/2026</td>
-                <td class="py-sm font-body text-body-md text-on-surface" data-design-text-token="body-md">Chưa xử lý</td>
-              </tr>
-              <tr class="border-b border-border">
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface" data-design-text-token="body-md">Lê Thị Hương</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0903 112 233</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">16/12/2026</td>
-                <td class="py-sm font-body text-body-md text-on-surface" data-design-text-token="body-md">Đã xử lý</td>
-              </tr>
-              <tr class="border-b border-border">
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface" data-design-text-token="body-md">Phạm Đức Anh</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0938 445 566</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">15/12/2026</td>
-                <td class="py-sm font-body text-body-md text-on-surface" data-design-text-token="body-md">Chưa xử lý</td>
-              </tr>
-              <tr>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface" data-design-text-token="body-md">Hoàng Văn Nam</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0975 889 900</td>
-                <td class="py-sm pr-lg font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">14/12/2026</td>
-                <td class="py-sm font-body text-body-md text-on-surface" data-design-text-token="body-md">Đã xử lý</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
+<div class="w-full overflow-x-auto">
+  <table class="w-full border-t border-b border-border text-left">
+    <tr class="border-b border-border">
+      <th class="py-sm pr-md">Họ tên</th>
+      <th class="py-sm pr-md">Số điện thoại</th>
+      <th class="py-sm pr-md">Ngày gửi</th>
+      <th class="py-sm">Trạng thái</th>
+    </tr>
+    {% for contact in contacts %}
+      <tr class="border-b border-border">
+        <td class="py-sm pr-md">{{ contact.full_name }}</td>
+        <td class="py-sm pr-md">{{ contact.phone }}</td>
+        <td class="py-sm pr-md">{{ contact.created_at|date:'d/m/Y' }}</td>
+        <td class="py-sm">{% if contact.is_handled %}Đã xử lý{% else %}Chưa xử lý{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4" class="py-sm">Chưa có liên hệ nào</td></tr>
+    {% endfor %}
+  </table>
+</div>
 {% endblock %}

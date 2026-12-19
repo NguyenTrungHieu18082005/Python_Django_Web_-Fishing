@@ -42,7 +42,12 @@ def register(request):
 
 @staff_required
 def dashboard(request):
-    return render(request, 'adminpanel/dashboard.html')
+    return render(request, 'adminpanel/dashboard.html', {
+        'product_count': Product.objects.count(),
+        'post_count': Post.objects.count(),
+        'pending_count': Contact.objects.filter(is_handled=False).count(),
+        'contacts': Contact.objects.all()[:5],   # 5 liên hệ mới nhất
+    })
 
 # Product
 @staff_required
