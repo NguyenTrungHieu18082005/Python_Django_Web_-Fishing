@@ -1,0 +1,18 @@
+# Môi trường ảo Python
+venv/
+
+# File Python tự sinh ra
+__pycache__/
+*.pyc
+
+# Thông tin bí mật
+.env
+
+# Database trên máy và ảnh người dùng upload
+db.sqlite3
+media/
+
+# File của macOS và trình soạn thảo
+.DS_Store
+.idea/
+.vscode/
