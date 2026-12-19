@@ -74,7 +74,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="{% url 'shop:home' %}" class="{% if page_name == 'home' %}underline underline-offset-4{% endif %}">Trang chủ</a>
         <a href="{% url 'shop:product_list' %}" class="{% if 'product' in page_name %}underline underline-offset-4{% endif %}">Sản phẩm</a>
         <a href="{% url 'shop:post_list' %}" class="{% if 'post' in page_name %}underline underline-offset-4{% endif %}">Bài viết</a>
-        <a href="#">Giới thiệu</a>
+        <a href="{% url 'shop:about' %}" class="{% if page_name == 'about' %}underline underline-offset-4{% endif %}">Giới thiệu</a>
         <a href="{% url 'shop:contact' %}" class="{% if page_name == 'contact' %}underline underline-offset-4{% endif %}">Liên hệ</a>
       </nav>
       {% endwith %}

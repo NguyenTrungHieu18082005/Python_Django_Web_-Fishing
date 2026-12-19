@@ -65,3 +65,7 @@ def contact(request):
         messages.success(request, 'Đã gửi liên hệ. Chúng tôi sẽ phản hồi sớm nhất!')
         return redirect('shop:contact')
     return render(request, 'connect.html', {'form': form})
+
+
+def about(request):
+    return render(request, 'introduct.html')
