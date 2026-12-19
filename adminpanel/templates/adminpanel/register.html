@@ -1,0 +1,22 @@
+{% extends 'adminpanel/base.html' %}
+{% block title %}Thêm quản trị viên{% endblock %}
+
+{% block content %}
+<h1 class="font-display text-display-lg">Thêm quản trị viên</h1>
+
+<form method="post" class="w-[400px] max-w-full flex flex-col items-start gap-md" novalidate>
+  {% csrf_token %}
+
+    {% for field in form %}
+      <div class="w-full flex flex-col gap-xs">
+        <label for="{{ field.id_for_label }}" class="font-label text-label-md">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}
+          <p role="alert" class="text-error">{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+  <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none">Lưu</button>
+</form>
+{% endblock %}

@@ -73,8 +73,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg">
           <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Tổng quan</a>
           <a href="../quan-tri-san-pham/QuanTriSanPham.html" class="font-label text-[18px] leading-[28px] font-semibold text-primary underline underline-offset-4" data-design-text-token="label-md">Sản phẩm</a>
-          <a href="../quan-tri-danh-muc/QuanTriDanhMuc.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Danh mục</a>
-          <a href="#thuong-hieu" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Thương hiệu</a>
           <a href="../quan-tri-bai-viet/QuanTriBaiViet.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Bài viết</a>
           <a href="../quan-tri-lien-he/QuanTriLienHe.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Liên hệ</a>
           <a href="../dang-nhap-quan-tri/DangNhapQuanTri.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Đăng xuất</a>
@@ -99,37 +97,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="product-name" type="text" placeholder="Ví dụ: Cần Lure Shimano Bass One XT" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
           </div>
 
-          <!-- 2. Danh mục (dropdown) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-category" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Danh mục
-            </label>
-            <select id="product-category" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              <option value>Chọn danh mục</option>
-              <option value="can-cau">Cần câu</option>
-              <option value="may-cau">Máy câu</option>
-              <option value="moi-cau">Mồi câu</option>
-              <option value="day-cau">Dây câu</option>
-              <option value="phu-kien">Phụ kiện</option>
-            </select>
-          </div>
-
-          <!-- 3. Thương hiệu (dropdown) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-brand" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Thương hiệu
-            </label>
-            <select id="product-brand" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              <option value>Chọn thương hiệu</option>
-              <option value="shimano">Shimano</option>
-              <option value="daiwa">Daiwa</option>
-              <option value="abu-garcia">Abu Garcia</option>
-              <option value="okuma">Okuma</option>
-              <option value="rapala">Rapala</option>
-            </select>
-          </div>
-
-          <!-- 4. Giá, with small red error text -->
+          <!-- 2. Giá, with small red error text -->
           <div class="w-full flex flex-col gap-xs">
             <label for="product-price" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Giá
@@ -140,7 +108,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
 
-          <!-- 5. Giá khuyến mãi -->
+          <!-- 3. Giá khuyến mãi -->
           <div class="w-full flex flex-col gap-xs">
             <label for="product-sale-price" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Giá khuyến mãi
@@ -148,7 +116,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="product-sale-price" type="text" inputmode="numeric" placeholder="Ví dụ: 1650000" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none tabular-nums placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
           </div>
 
-          <!-- 6. Mô tả ngắn -->
+          <!-- 4. Mô tả ngắn -->
           <div class="w-full flex flex-col gap-xs">
             <label for="product-short-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Mô tả ngắn
@@ -156,7 +124,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="product-short-desc" type="text" placeholder="Cần câu carbon nhẹ, phù hợp câu lure hồ tự nhiên" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
           </div>
 
-          <!-- 7. Mô tả chi tiết (textarea) -->
+          <!-- 5. Mô tả chi tiết (textarea) -->
           <div class="w-full flex flex-col gap-xs">
             <label for="product-full-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Mô tả chi tiết
@@ -164,7 +132,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <textarea id="product-full-desc" rows="5" placeholder="Nhập thông tin chi tiết về sản phẩm..." class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
           </div>
 
-          <!-- 8. Thông số kỹ thuật: 3 rows, each with name input and value input -->
+          <!-- 6. Thông số kỹ thuật: 3 rows, each with name input and value input -->
           <div class="w-full flex flex-col gap-xs">
             <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Thông số kỹ thuật
@@ -185,7 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- 9. Ảnh chính (basic file input) -->
+          <!-- 7. Ảnh chính (basic file input) -->
           <div class="w-full flex flex-col gap-xs">
             <label for="product-main-image" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Ảnh chính
@@ -193,7 +161,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="product-main-image" type="file" accept="image/*" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
           </div>
 
-          <!-- 10. Ảnh phụ (basic file input) -->
+          <!-- 8. Ảnh phụ (basic file input) -->
           <div class="w-full flex flex-col gap-xs">
             <label for="product-extra-images" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
               Ảnh phụ
@@ -201,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="product-extra-images" type="file" accept="image/*" multiple class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
           </div>
 
-          <!-- 11. Checkbox "Còn hàng" and checkbox "Sản phẩm nổi bật" -->
+          <!-- 9. Checkbox "Còn hàng" and checkbox "Sản phẩm nổi bật" -->
           <div class="w-full flex flex-col gap-sm pt-xs">
             <label class="inline-flex items-center gap-sm cursor-pointer">
               <input type="checkbox" checked class="h-4 w-4 border border-border rounded-none text-primary focus:ring-primary focus:ring-offset-0">
@@ -214,7 +182,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
           </div>
 
-          <!-- 12. Button "Lưu" and text link "Hủy" -->
+          <!-- 10. Button "Lưu" and text link "Hủy" -->
           <div class="w-full flex items-center gap-lg pt-sm">
             <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none" data-design-text-token="label-md">Lưu</button>
 
