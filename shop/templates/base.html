@@ -84,9 +84,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {% block content %}{% endblock %}
     </main>
 
-    <footer class="py-lg border-t border-border">
-      128 Đường Nguyễn Xiển, Thanh Xuân, Hà Nội · Hotline: 0912 345 678
+    <footer class="pt-lg pb-[80px] md:pb-lg border-t border-border">
+      128 Đường Nguyễn Xiển, Thanh Xuân, Hà Nội · Hotline: <a href="tel:0399219512" class="text-primary underline underline-offset-4">0399 219 512</a>
     </footer>
+
+    {# Nút nổi góc phải dưới, có trên mọi trang #}
+    <div class="fixed bottom-md right-md flex gap-sm font-semibold">
+      <a href="tel:0399219512" class="bg-primary text-on-primary border border-primary px-md py-sm">Gọi ngay</a>
+      <a href="https://zalo.me/0399219512" target="_blank" rel="noopener" class="bg-surface text-primary border border-primary px-md py-sm">Zalo</a>
+    </div>
 
   </div>
 </body>

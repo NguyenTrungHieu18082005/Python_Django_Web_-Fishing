@@ -12,6 +12,12 @@
 
   <div class="flex flex-col gap-md">{{ post.content|linebreaks }}</div>
 
+  <section class="w-full bg-surface-divider p-lg flex flex-col items-start gap-md">
+    <h2 class="text-headline-md">Cần tư vấn thêm?</h2>
+    <p>Để lại số điện thoại, cửa hàng sẽ tư vấn miễn phí cho bạn.</p>
+    <a href="{% url 'shop:contact' %}" class="bg-primary text-on-primary px-lg py-sm font-semibold">Liên hệ tư vấn</a>
+  </section>
+
   <a href="{% url 'shop:post_list' %}" class="self-start text-primary underline underline-offset-4">Quay lại danh sách bài viết</a>
 </article>
 {% endblock %}

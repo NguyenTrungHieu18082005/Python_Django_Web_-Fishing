@@ -29,7 +29,7 @@
     {% endif %}
     <p>Tình trạng: {% if product.in_stock %}Còn hàng{% else %}Hết hàng{% endif %}</p>
     <p>{{ product.short_description }}</p>
-    <a href="{% url 'shop:contact' %}?product={{ product.pk }}" class="bg-primary text-on-primary px-lg py-sm font-semibold">Liên hệ báo giá</a>
+    <a href="{% url 'shop:contact' %}?product={{ product.pk }}" class="bg-primary text-on-primary px-lg py-sm font-semibold">{% if product.in_stock %}Liên hệ báo giá{% else %}Hỏi khi có hàng{% endif %}</a>
   </div>
 </section>
 
