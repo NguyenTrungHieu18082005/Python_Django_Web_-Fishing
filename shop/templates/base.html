@@ -72,7 +72,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       {% with page_name=request.resolver_match.url_name %}
       <nav aria-label="Điều hướng chính" class="flex flex-wrap items-center gap-lg text-primary">
         <a href="{% url 'shop:home' %}" class="{% if page_name == 'home' %}underline underline-offset-4{% endif %}">Trang chủ</a>
-        <a href="#">Sản phẩm</a>
+        <a href="{% url 'shop:product_list' %}" class="{% if 'product' in page_name %}underline underline-offset-4{% endif %}">Sản phẩm</a>
         <a href="#">Bài viết</a>
         <a href="#">Giới thiệu</a>
         <a href="#">Liên hệ</a>
@@ -85,7 +85,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <footer class="py-lg border-t border-border">
-      128 Đường Láng, Đống Đa, Hà Nội · Hotline: 0912 345 678
+      128 Đường Nguyễn Xiển, Thanh Xuân, Hà Nội · Hotline: 0912 345 678
     </footer>
 
   </div>

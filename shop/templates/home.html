@@ -5,14 +5,14 @@
 <section class="flex flex-col items-start gap-md">
   <h1 class="text-display-lg">Dụng cụ câu cá cho mọi chuyến đi</h1>
   <p class="max-w-prose">Cửa hàng giới thiệu cần câu, máy câu, mồi và phụ kiện câu cá dành cho người mới lẫn cần thủ lâu năm.</p>
-  <a href="#san-pham" class="bg-primary text-on-primary px-lg py-sm font-semibold">Xem sản phẩm</a>
+  <a href="{% url 'shop:product_list' %}" class="bg-primary text-on-primary px-lg py-sm font-semibold">Xem sản phẩm</a>
 </section>
 
-<section id="san-pham" class="w-full flex flex-col gap-lg">
+<section class="w-full flex flex-col gap-lg">
   <h2 class="text-headline-md">Sản phẩm nổi bật</h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
     {% for product in products %}
-      <a href="#">
+      <a href="{% url 'shop:product_detail' product.pk %}">
         <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full aspect-square object-cover mb-sm">
         <h3>{{ product.name }}</h3>
         {% if product.sale_price %}
