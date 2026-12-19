@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
-from shop.models import Product, ProductImage, ProductSpec
+from shop.models import Post, Product, ProductImage, ProductSpec
 
 
 class LoginForm(AuthenticationForm):
@@ -21,6 +21,12 @@ class RegisterForm(UserCreationForm):
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
+        fields = '__all__'
+
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = Post
         fields = '__all__'
 
 

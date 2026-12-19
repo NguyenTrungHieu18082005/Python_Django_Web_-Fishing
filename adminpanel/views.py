@@ -5,10 +5,10 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from shop.models import Product, ProductImage, ProductSpec
+from shop.models import Post, Product, ProductImage, ProductSpec
 
 from .decorators import is_staff_user, staff_required, superuser_required
-from .forms import ImageFormSet, LoginForm, ProductForm, RegisterForm, SpecFormSet
+from .forms import ImageFormSet, LoginForm, PostForm, ProductForm, RegisterForm, SpecFormSet
 
 
 def login_view(request):
@@ -44,7 +44,7 @@ def register(request):
 def dashboard(request):
     return render(request, 'adminpanel/dashboard.html')
 
-
+# Product
 @staff_required
 def product_list(request):
     q = request.GET.get('q', '')
@@ -97,3 +97,34 @@ def spec_delete(request, pk):
 def image_delete(request, pk):
     get_object_or_404(ProductImage, pk=pk).delete()
     return HttpResponse('ok')
+# End Product
+
+# Blog
+@staff_required
+def post_list(request):
+    page = Paginator(Post.objects.all(), 10).get_page(request.GET.get('page'))
+    return render(request, 'adminpanel/post_list.html', {'page': page})
+
+
+# Dùng chung cho thêm (không có pk) và sửa (có pk)
+@staff_required
+def post_form(request, pk=None):
+    post = get_object_or_404(Post, pk=pk) if pk else None
+    form = PostForm(request.POST or None, request.FILES or None, instance=post)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Đã lưu bài viết')
+        return redirect('adminpanel:post_list')
+    return render(request, 'adminpanel/post_form.html', {
+        'form': form,
+        'title': 'Sửa bài viết' if pk else 'Thêm bài viết',
+    })
+
+
+@require_POST
+@staff_required
+def post_delete(request, pk):
+    get_object_or_404(Post, pk=pk).delete()
+    messages.success(request, 'Đã xóa bài viết')
+    return redirect('adminpanel:post_list')
+# End Blog

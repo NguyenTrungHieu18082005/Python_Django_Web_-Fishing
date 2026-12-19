@@ -1,139 +1,16 @@
-<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thêm bài viết — Quản trị Cần Câu Việt</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#0F3D3E',
-        'on-primary': '#FFFFFF',
-        'surface': '#FFFFFF',
-        'on-surface': '#1C2526',
-        'surface-divider': '#F3F5F4',
-        'on-surface-divider': '#1C2526',
-        'border': '#E2E6E4',
-        'error': '#B91C1C',
-        'on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'DEFAULT': '8px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
-        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
-        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'none': '0ms',
-      },
-      transitionDelay: {
-        'none': '0ms',
-      },
-      transitionTimingFunction: {
-        'none': 'linear',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
-</head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <div class="w-full min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+{% extends 'adminpanel/base.html' %}
+{% block title %}{{ title }}{% endblock %}
 
-      <!-- Admin Left Sidebar -->
-      <aside class="w-full md:w-[220px] shrink-0 py-2xl px-lg border-b md:border-b-0 md:border-r border-border flex flex-col items-center text-center gap-xl">
-        <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-display text-[26px] leading-[34px] font-semibold text-on-surface" data-design-text-token="display-lg">
-          Quản trị
-        </a>
+{% block content %}
+<h1 class="text-display-lg">{{ title }}</h1>
 
-        <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg">
-          <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Tổng quan</a>
-          <a href="../quan-tri-san-pham/QuanTriSanPham.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Sản phẩm</a>
-          <a href="../quan-tri-bai-viet/QuanTriBaiViet.html" class="font-label text-[18px] leading-[28px] font-semibold text-primary underline underline-offset-4" data-design-text-token="label-md">Bài viết</a>
-          <a href="../quan-tri-lien-he/QuanTriLienHe.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Liên hệ</a>
-          <a href="../dang-nhap-quan-tri/DangNhapQuanTri.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Đăng xuất</a>
-        </nav>
-      </aside>
+<form method="post" enctype="multipart/form-data" class="w-[600px] max-w-full flex flex-col gap-md" novalidate>
+  {% csrf_token %}
+  {{ form }}
 
-      <main id="them-bai-viet" class="w-full max-w-[900px] min-w-0 mx-auto py-2xl px-lg md:px-xl flex flex-col items-start gap-lg text-left">
-
-        <!-- Page title -->
-        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">
-          Thêm bài viết
-        </h1>
-
-        <!-- Single column form, 600px wide -->
-        <form class="max-w-[600px] w-full flex flex-col items-start gap-md" novalidate>
-
-          <!-- 1. Tiêu đề -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="article-title" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Tiêu đề
-            </label>
-            <input id="article-title" type="text" placeholder="Ví dụ: Cách chọn cần câu phù hợp khi câu hồ dịch vụ" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 2. Tóm tắt -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="article-summary" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Tóm tắt
-            </label>
-            <input id="article-summary" type="text" placeholder="Tóm tắt ngắn gọn nội dung bài viết..." class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 3. Nội dung (large textarea) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="article-content" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Nội dung
-            </label>
-            <textarea id="article-content" rows="10" placeholder="Nhập nội dung bài viết..." class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
-          </div>
-
-          <!-- 4. Ảnh (basic file input) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="article-image" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Ảnh
-            </label>
-            <input id="article-image" type="file" accept="image/*" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 5. Button "Lưu" and text link "Hủy" -->
-          <div class="w-full flex items-center gap-lg pt-sm">
-            <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none" data-design-text-token="label-md">Lưu</button>
-
-            <a href="../quan-tri-bai-viet/QuanTriBaiViet.html" class="font-body text-body-md text-primary underline underline-offset-4" data-design-text-token="body-md">Hủy</a>
-          </div>
-
-        </form>
-
-      </main>
-
-    </div>
+  <div class="flex items-center gap-lg">
+    <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-semibold">Lưu</button>
+    <a href="{% url 'adminpanel:post_list' %}" class="text-primary underline">Hủy</a>
   </div>
-
-
-</body></html>
+</form>
+{% endblock %}

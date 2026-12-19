@@ -85,7 +85,7 @@
       <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg text-[18px] leading-[28px] text-primary">
         <a href="{% url 'adminpanel:dashboard' %}">Tổng quan</a>
         <a href="{% url 'adminpanel:product_list' %}">Sản phẩm</a>
-        <a href="#">Bài viết</a>
+        <a href="{% url 'adminpanel:post_list' %}">Bài viết</a>
         <a href="#">Liên hệ</a>
         {% if user.is_superuser %}
           <a href="{% url 'adminpanel:register' %}">Thêm quản trị viên</a>
