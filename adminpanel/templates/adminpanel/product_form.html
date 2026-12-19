@@ -14,7 +14,7 @@
     {% for row in specs %}
       <div class="flex items-end gap-md [&>div]:flex-1">
         {{ row }}
-        <button type="button" onclick="xoaDong(this, 'specs', {{ row.instance.pk|default:0 }})" class="py-sm text-error underline">Xóa</button>
+        <button type="button" onclick="xoaDong(this, 'specs', Number('{{ row.instance.pk|default:0 }}'))" class="py-sm text-error underline">Xóa</button>
       </div>
     {% endfor %}
   </div>
@@ -32,7 +32,7 @@
     {% for row in images %}
       <div class="flex items-end gap-md [&>div]:flex-1">
         {{ row }}
-        <button type="button" onclick="xoaDong(this, 'images', {{ row.instance.pk|default:0 }})" class="py-sm text-error underline">Xóa</button>
+        <button type="button" onclick="xoaDong(this, 'images', Number('{{ row.instance.pk|default:0 }}'))" class="py-sm text-error underline">Xóa</button>
       </div>
     {% endfor %}
   </div>
