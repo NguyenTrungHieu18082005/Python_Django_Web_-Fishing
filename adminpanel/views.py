@@ -1,10 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.core.paginator import Paginator
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from shop.models import Product
+from shop.models import Product, ProductImage, ProductSpec
 
 from .decorators import is_staff_user, staff_required, superuser_required
 from .forms import ImageFormSet, LoginForm, ProductForm, RegisterForm, SpecFormSet
@@ -81,3 +82,18 @@ def product_delete(request, pk):
     get_object_or_404(Product, pk=pk).delete()
     messages.success(request, 'Đã xóa sản phẩm')
     return redirect('adminpanel:product_list')
+
+
+# Hai hàm dưới được gọi từ nút Xóa trong form sản phẩm
+@require_POST
+@staff_required
+def spec_delete(request, pk):
+    get_object_or_404(ProductSpec, pk=pk).delete()
+    return HttpResponse('ok')
+
+
+@require_POST
+@staff_required
+def image_delete(request, pk):
+    get_object_or_404(ProductImage, pk=pk).delete()
+    return HttpResponse('ok')

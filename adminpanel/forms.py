@@ -26,6 +26,6 @@ class ProductForm(forms.ModelForm):
 
 # Nhiều dòng thông số và nhiều ảnh phụ cho một sản phẩm
 SpecFormSet = forms.inlineformset_factory(
-    Product, ProductSpec, fields=['name', 'value'], extra=3, can_delete_extra=False)
+    Product, ProductSpec, fields=['name', 'value'], extra=0, can_delete=False)
 ImageFormSet = forms.inlineformset_factory(
-    Product, ProductImage, fields=['image'], extra=3, can_delete_extra=False)
+    Product, ProductImage, fields=['image'], extra=0, can_delete=False)

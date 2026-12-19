@@ -10,19 +10,76 @@
 
   <h2 class="text-headline-md">Thông số kỹ thuật</h2>
   {{ specs.management_form }}
-  {% for row in specs %}
-    <div class="flex gap-md">{{ row }}</div>
-  {% endfor %}
+  <div id="specs" class="flex flex-col gap-md">
+    {% for row in specs %}
+      <div class="flex items-end gap-md [&>div]:flex-1">
+        {{ row }}
+        <button type="button" onclick="xoaDong(this, 'specs', {{ row.instance.pk|default:0 }})" class="py-sm text-error underline">Xóa</button>
+      </div>
+    {% endfor %}
+  </div>
+  <template id="specs-mau">
+    <div class="flex items-end gap-md [&>div]:flex-1">
+      {{ specs.empty_form }}
+      <button type="button" onclick="xoaDong(this, 'specs', 0)" class="py-sm text-error underline">Xóa</button>
+    </div>
+  </template>
+  <button type="button" onclick="themDong('specs')" class="self-start text-primary underline">+ Thêm thông số</button>
 
   <h2 class="text-headline-md">Ảnh phụ</h2>
   {{ images.management_form }}
-  {% for row in images %}
-    <div class="flex gap-md">{{ row }}</div>
-  {% endfor %}
+  <div id="images" class="flex flex-col gap-md">
+    {% for row in images %}
+      <div class="flex items-end gap-md [&>div]:flex-1">
+        {{ row }}
+        <button type="button" onclick="xoaDong(this, 'images', {{ row.instance.pk|default:0 }})" class="py-sm text-error underline">Xóa</button>
+      </div>
+    {% endfor %}
+  </div>
+  <template id="images-mau">
+    <div class="flex items-end gap-md [&>div]:flex-1">
+      {{ images.empty_form }}
+      <button type="button" onclick="xoaDong(this, 'images', 0)" class="py-sm text-error underline">Xóa</button>
+    </div>
+  </template>
+  <button type="button" onclick="themDong('images')" class="self-start text-primary underline">+ Thêm ảnh phụ</button>
 
   <div class="flex items-center gap-lg">
     <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-semibold">Lưu</button>
     <a href="{% url 'adminpanel:product_list' %}" class="text-primary underline">Hủy</a>
   </div>
 </form>
+
+<script>
+  // Chép dòng mẫu, đánh số mới rồi thêm vào cuối danh sách
+  function themDong(ten) {
+    const tong = document.getElementById('id_' + ten + '-TOTAL_FORMS');
+    const mau = document.getElementById(ten + '-mau').innerHTML;
+    document.getElementById(ten).insertAdjacentHTML('beforeend', mau.replaceAll('__prefix__', tong.value));
+    tong.value++;
+  }
+
+  // id = 0 là dòng mới thêm, chưa có trong database
+  async function xoaDong(nut, ten, id) {
+    if (!confirm('Bạn có chắc chắn muốn xóa không?')) return;
+
+    if (id) {
+      const token = document.querySelector('[name=csrfmiddlewaretoken]').value;
+      const kq = await fetch(`/quan-tri/${ten}/${id}/xoa/`, { method: 'POST', headers: { 'X-CSRFToken': token } });
+      if (!kq.ok || kq.redirected) return alert('Không xóa được, hãy tải lại trang');
+      document.getElementById('id_' + ten + '-INITIAL_FORMS').value--;
+    }
+    nut.parentElement.remove();
+    document.getElementById('id_' + ten + '-TOTAL_FORMS').value--;
+
+    // Đánh số lại các dòng còn lại để Django đọc đúng
+    document.querySelectorAll('#' + ten + ' > div').forEach((dong, i) => {
+      dong.querySelectorAll('[name], label').forEach((o) => {
+        for (const a of ['name', 'id', 'for']) {
+          if (o.hasAttribute(a)) o.setAttribute(a, o.getAttribute(a).replace(/-\d+-/, `-${i}-`));
+        }
+      });
+    });
+  }
+</script>
 {% endblock %}
