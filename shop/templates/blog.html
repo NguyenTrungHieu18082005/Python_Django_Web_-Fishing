@@ -1,184 +1,29 @@
-<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bài viết — Cần Câu Việt</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#0F3D3E',
-        'on-primary': '#FFFFFF',
-        'surface': '#FFFFFF',
-        'on-surface': '#1C2526',
-        'surface-divider': '#F3F5F4',
-        'on-surface-divider': '#1C2526',
-        'border': '#E2E6E4',
-        'error': '#B91C1C',
-        'on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'DEFAULT': '8px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
-        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
-        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'none': '0ms',
-      },
-      transitionDelay: {
-        'none': '0ms',
-      },
-      transitionTimingFunction: {
-        'none': 'linear',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
-</head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] bg-surface text-on-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <div class="max-w-[1000px] w-full mx-auto px-lg flex-1 flex flex-col">
+{% extends 'base.html' %}
+{% block title %}Bài viết{% endblock %}
 
-      <!-- Header -->
-      <header class="py-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
-        <a href="../trang-chu-toi-gian/TrangChuToiGian.html" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
-          Cần Câu Việt
-        </a>
+{% block content %}
+<h1 class="text-display-lg">Bài viết</h1>
 
-        <nav aria-label="Điều hướng chính" class="flex flex-wrap items-center gap-lg">
-          <a href="../trang-chu-toi-gian/TrangChuToiGian.html" class="font-body text-body-md text-primary" data-design-text-token="body-md">Trang chủ</a>
-          <a href="../san-pham/SanPham.html" class="font-body text-body-md text-primary" data-design-text-token="body-md">Sản phẩm</a>
-          <a href="#bai-viet" class="font-body text-body-md text-primary underline underline-offset-4" data-design-text-token="body-md">Bài viết</a>
-          <a href="#gioi-thieu" class="font-body text-body-md text-primary" data-design-text-token="body-md">Giới thiệu</a>
-          <a href="#lien-he" class="font-body text-body-md text-primary" data-design-text-token="body-md">Liên hệ</a>
-        </nav>
-      </header>
+<ul class="w-full flex flex-col gap-xl">
+  {% for post in page %}
+    <li class="flex flex-col sm:flex-row gap-lg">
+      {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full sm:w-48 aspect-[4/3] object-cover shrink-0">
+      {% endif %}
+      <div class="flex flex-col gap-xs">
+        <a href="{% url 'shop:post_detail' post.pk %}" class="text-headline-md text-primary underline underline-offset-4">{{ post.title }}</a>
+        <p>{{ post.created_at|date:'d/m/Y' }}</p>
+        <p class="max-w-prose">{{ post.summary }}</p>
+      </div>
+    </li>
+  {% empty %}
+    <li>Chưa có bài viết nào</li>
+  {% endfor %}
+</ul>
 
-      <main id="bai-viet" class="flex-1 py-2xl flex flex-col items-start gap-xl">
-
-        <!-- 1. Page title -->
-        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">
-          Bài viết
-        </h1>
-
-        <!-- 2. Plain vertical list of 6 articles -->
-        <ul class="w-full flex flex-col gap-xl">
-          <li class="flex flex-col items-start gap-xs">
-            <a href="#bai-1" class="font-headline text-headline-md text-primary underline underline-offset-4" data-design-text-token="headline-md">
-              Cách chọn cần câu phù hợp khi câu hồ dịch vụ
-            </a>
-            <p class="font-body text-body-md text-on-surface/70 tabular-nums" data-design-text-token="body-md">
-              15/12/2026
-            </p>
-            <p class="font-body text-body-md text-on-surface max-w-prose" data-design-text-token="body-md">
-              Hướng dẫn chọn độ cứng và chiều dài cần câu cân bằng giữa cảm giác kéo cá và độ bền khi câu tại các hồ dịch vụ.
-            </p>
-          </li>
-
-          <li class="flex flex-col items-start gap-xs">
-            <a href="#bai-2" class="font-headline text-headline-md text-primary underline underline-offset-4" data-design-text-token="headline-md">
-              Công thức pha mồi câu cá chép tự nhiên ít tốn kém
-            </a>
-            <p class="font-body text-body-md text-on-surface/70 tabular-nums" data-design-text-token="body-md">
-              08/12/2026
-            </p>
-            <p class="font-body text-body-md text-on-surface max-w-prose" data-design-text-token="body-md">
-              Cách kết hợp cám gạo, khoai lang và hương liệu tự nhiên để thu hút cá chép ăn mồi ổn định vào sáng sớm.
-            </p>
-          </li>
-
-          <li class="flex flex-col items-start gap-xs">
-            <a href="#bai-3" class="font-headline text-headline-md text-primary underline underline-offset-4" data-design-text-token="headline-md">
-              Hướng dẫn vệ sinh và tra dầu máy câu sau mỗi chuyến đi
-            </a>
-            <p class="font-body text-body-md text-on-surface/70 tabular-nums" data-design-text-token="body-md">
-              01/12/2026
-            </p>
-            <p class="font-body text-body-md text-on-surface max-w-prose" data-design-text-token="body-md">
-              Các bước làm sạch muối, bùn đất và bảo dưỡng bạc đạn giúp máy câu quay êm và tránh gỉ sét lâu dài.
-            </p>
-          </li>
-
-          <li class="flex flex-col items-start gap-xs">
-            <a href="#bai-4" class="font-headline text-headline-md text-primary underline underline-offset-4" data-design-text-token="headline-md">
-              Phân biệt dây dù PE và dây cước Mono cho người mới
-            </a>
-            <p class="font-body text-body-md text-on-surface/70 tabular-nums" data-design-text-token="body-md">
-              24/11/2026
-            </p>
-            <p class="font-body text-body-md text-on-surface max-w-prose" data-design-text-token="body-md">
-              So sánh độ giãn, lực tải và khả năng chống mài mòn giữa hai loại dây phổ biến nhất để chọn đúng theo kiểu câu.
-            </p>
-          </li>
-
-          <li class="flex flex-col items-start gap-xs">
-            <a href="#bai-5" class="font-headline text-headline-md text-primary underline underline-offset-4" data-design-text-token="headline-md">
-              Kinh nghiệm chọn mồi giả câu cá lóc vào mùa nước nổi
-            </a>
-            <p class="font-body text-body-md text-on-surface/70 tabular-nums" data-design-text-token="body-md">
-              16/11/2026
-            </p>
-            <p class="font-body text-body-md text-on-surface max-w-prose" data-design-text-token="body-md">
-              Gợi ý màu sắc và kích thước mồi nhái hơi, minnow phù hợp với độ đục của nước ở khu vực đồng bằng sông Cửu Long.
-            </p>
-          </li>
-
-          <li class="flex flex-col items-start gap-xs">
-            <a href="#bai-6" class="font-headline text-headline-md text-primary underline underline-offset-4" data-design-text-token="headline-md">
-              Cách buộc nút thắt dây câu chắc chắn không bị tuột khi dính cá lớn
-            </a>
-            <p class="font-body text-body-md text-on-surface/70 tabular-nums" data-design-text-token="body-md">
-              05/11/2026
-            </p>
-            <p class="font-body text-body-md text-on-surface max-w-prose" data-design-text-token="body-md">
-              Tổng hợp ba kiểu buộc khóa link và lưỡi câu đơn giản, giữ được tối đa sức bền của dây khi đóng cá.
-            </p>
-          </li>
-        </ul>
-
-        <!-- 3. Page numbers as plain text links: 1 2 3 -->
-        <nav aria-label="Phân trang" class="flex items-center gap-md pt-md">
-          <a href="#trang-1" aria-current="page" class="font-label text-label-md text-primary underline underline-offset-4 tabular-nums" data-design-text-token="label-md">1</a>
-          <a href="#trang-2" class="font-body text-body-md text-primary tabular-nums" data-design-text-token="body-md">2</a>
-          <a href="#trang-3" class="font-body text-body-md text-primary tabular-nums" data-design-text-token="body-md">3</a>
-        </nav>
-
-      </main>
-
-      <!-- Footer -->
-      <footer id="lien-he" class="py-lg border-t border-border text-left">
-        <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
-          128 Đường Nguyễn Xiển, Thanh Xuân, Hà Nội · Hotline: 0912 345 678
-        </p>
-      </footer>
-
-    </div>
-  </div>
-
-
-</body></html>
+<nav aria-label="Phân trang" class="flex gap-md text-primary">
+  {% for number in page.paginator.page_range %}
+    <a href="?page={{ number }}" class="{% if number == page.number %}font-semibold underline underline-offset-4{% endif %}">{{ number }}</a>
+  {% endfor %}
+</nav>
+{% endblock %}

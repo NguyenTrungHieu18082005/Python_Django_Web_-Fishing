@@ -41,5 +41,15 @@ def product_detail(request, pk):
     product = get_object_or_404(Product, pk=pk)
     return render(request, 'product_detail.html', {
         'product': product,
-        'related': Product.objects.exclude(pk=pk)[:4],   # 4 sản phẩm khác
+        'related': Product.objects.exclude(pk=pk)[:4],   
     })
+
+
+def post_list(request):
+    page = Paginator(Post.objects.all(), 6).get_page(request.GET.get('page'))
+    return render(request, 'blog.html', {'page': page})
+
+
+def post_detail(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    return render(request, 'blog_detail.html', {'post': post})
