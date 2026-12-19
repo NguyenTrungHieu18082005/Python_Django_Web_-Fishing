@@ -3,6 +3,7 @@ from django.conf.urls.static import static
 from django.urls import include, path
 
 urlpatterns = [
+    path('', include('shop.urls')),
     path('quan-tri/', include('adminpanel.urls')),
 ]
 

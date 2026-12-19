@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Trang chủ{% endblock %} — Cần Câu Việt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2526',
+        'surface-divider': '#F3F5F4',
+        'on-surface-divider': '#1C2526',
+        'border': '#E2E6E4',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'none': '0ms',
+      },
+      transitionDelay: {
+        'none': '0ms',
+      },
+      transitionTimingFunction: {
+        'none': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="max-w-[1000px] min-h-screen mx-auto px-lg flex flex-col">
+
+    <header class="py-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
+      <a href="{% url 'shop:home' %}" class="text-headline-md">Cần Câu Việt</a>
+
+      {# Trang đang mở thì gạch chân tên trên menu #}
+      {% with page_name=request.resolver_match.url_name %}
+      <nav aria-label="Điều hướng chính" class="flex flex-wrap items-center gap-lg text-primary">
+        <a href="{% url 'shop:home' %}" class="{% if page_name == 'home' %}underline underline-offset-4{% endif %}">Trang chủ</a>
+        <a href="#">Sản phẩm</a>
+        <a href="#">Bài viết</a>
+        <a href="#">Giới thiệu</a>
+        <a href="#">Liên hệ</a>
+      </nav>
+      {% endwith %}
+    </header>
+
+    <main class="flex-1 py-2xl flex flex-col items-start gap-2xl">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-lg border-t border-border">
+      128 Đường Láng, Đống Đa, Hà Nội · Hotline: 0912 345 678
+    </footer>
+
+  </div>
+</body>
+</html>
