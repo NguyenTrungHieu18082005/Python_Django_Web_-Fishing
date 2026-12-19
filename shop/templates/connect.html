@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ — Cần Câu Việt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2526',
+        'surface-divider': '#F3F5F4',
+        'on-surface-divider': '#1C2526',
+        'border': '#E2E6E4',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'none': '0ms',
+      },
+      transitionDelay: {
+        'none': '0ms',
+      },
+      transitionTimingFunction: {
+        'none': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface text-on-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-[1000px] w-full mx-auto px-lg flex-1 flex flex-col">
+
+      <!-- Header -->
+      <header class="py-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
+        <a href="../trang-chu-toi-gian/TrangChuToiGian.html" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          Cần Câu Việt
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="flex flex-wrap items-center gap-lg">
+          <a href="../trang-chu-toi-gian/TrangChuToiGian.html" class="font-body text-body-md text-primary" data-design-text-token="body-md">Trang chủ</a>
+          <a href="../san-pham/SanPham.html" class="font-body text-body-md text-primary" data-design-text-token="body-md">Sản phẩm</a>
+          <a href="../bai-viet/BaiViet.html" class="font-body text-body-md text-primary" data-design-text-token="body-md">Bài viết</a>
+          <a href="../gioi-thieu/GioiThieu.html" class="font-body text-body-md text-primary" data-design-text-token="body-md">Giới thiệu</a>
+          <a href="#lien-he" class="font-body text-body-md text-primary underline underline-offset-4" data-design-text-token="body-md">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main id="lien-he" class="flex-1 py-2xl flex flex-col items-start gap-xl text-left">
+
+        <!-- 1. Page title -->
+        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">
+          Liên hệ
+        </h1>
+
+        <!-- 2. Three plain text lines: address, hotline, email -->
+        <div class="flex flex-col items-start gap-xs">
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Địa chỉ: 128 Đường Láng, Đống Đa, Hà Nội
+          </p>
+          <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+            Hotline: 0912 345 678
+          </p>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Email: lienhe@cancauviet.vn
+          </p>
+        </div>
+
+        <!-- 3. Basic form in one column, max width 500px -->
+        <form class="max-w-[500px] w-full flex flex-col items-start gap-md" novalidate>
+          <div class="w-full flex flex-col gap-xs">
+            <label for="contact-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Họ tên
+            </label>
+            <input id="contact-name" type="text" placeholder="Nguyễn Văn An" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="w-full flex flex-col gap-xs">
+            <label for="contact-phone" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Số điện thoại
+            </label>
+            <input id="contact-phone" type="tel" inputmode="numeric" value="09123" aria-invalid="true" aria-describedby="contact-phone-error" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-error rounded-none tabular-nums focus:outline-none focus:border-error focus-visible:ring-2 focus-visible:ring-error">
+            <!-- 4. Red error text under phone field -->
+            <p id="contact-phone-error" role="alert" class="font-body text-body-md text-error" data-design-text-token="body-md">
+              Số điện thoại không hợp lệ
+            </p>
+          </div>
+
+          <div class="w-full flex flex-col gap-xs">
+            <label for="contact-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Email
+            </label>
+            <input id="contact-email" type="email" inputmode="email" placeholder="ban@example.com" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="w-full flex flex-col gap-xs">
+            <label for="contact-product" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Sản phẩm quan tâm
+            </label>
+            <select id="contact-product" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Chọn sản phẩm</option>
+              <option value="can-lure-shimano">Cần Lure Shimano Bass One XT</option>
+              <option value="may-cau-daiwa">Máy Câu Đứng Daiwa Revros LT 2500</option>
+              <option value="moi-gia-minnow">Mồi Giả Minnow Nổi 95mm</option>
+              <option value="day-du-pe-x8">Dây Dù PE X8 150m</option>
+              <option value="can-tay-carbon">Cần Tay Carbon Hoa Văn 4m5</option>
+            </select>
+          </div>
+
+          <div class="w-full flex flex-col gap-xs">
+            <label for="contact-message" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Nội dung
+            </label>
+            <textarea id="contact-message" rows="4" placeholder="Nhập câu hỏi hoặc yêu cầu tư vấn sản phẩm..." class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+
+          <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none mt-xs" data-design-text-token="label-md">Gửi liên hệ</button>
+        </form>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="py-lg border-t border-border text-left">
+        <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+          128 Đường Láng, Đống Đa, Hà Nội · Hotline: 0912 345 678
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+
+</body></html>

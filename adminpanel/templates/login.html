@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập quản trị — Cần Câu Việt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2526',
+        'surface-divider': '#F3F5F4',
+        'on-surface-divider': '#1C2526',
+        'border': '#E2E6E4',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'none': '0ms',
+      },
+      transitionDelay: {
+        'none': '0ms',
+      },
+      transitionTimingFunction: {
+        'none': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] bg-surface text-on-surface flex items-center justify-center px-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <form class="w-[320px] max-w-full flex flex-col items-start gap-md text-left" novalidate>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+        Đăng nhập quản trị
+      </h1>
+
+      <div class="w-full flex flex-col gap-xs">
+        <label for="admin-username" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+          Tên đăng nhập
+        </label>
+        <input id="admin-username" type="text" autocomplete="username" value="quantri" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+
+      <div class="w-full flex flex-col gap-xs">
+        <label for="admin-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+          Mật khẩu
+        </label>
+        <input id="admin-password" type="password" autocomplete="current-password" value="123456" aria-invalid="true" aria-describedby="login-error" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+
+      <button type="submit" class="w-full bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none mt-xs" data-design-text-token="label-md">Đăng nhập</button>
+
+      <p id="login-error" role="alert" class="font-body text-body-md text-error" data-design-text-token="body-md">
+        Sai tên đăng nhập hoặc mật khẩu
+      </p>
+    </form>
+  </main>
+
+
+</body></html>
