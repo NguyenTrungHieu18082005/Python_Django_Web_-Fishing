@@ -16,3 +16,5 @@ media/
 .DS_Store
 .idea/
 .vscode/
+
+database/
