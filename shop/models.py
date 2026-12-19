@@ -1,32 +1,8 @@
 from django.db import models
 
 
-class Category(models.Model):
-    name = models.CharField('Tên danh mục', max_length=100, unique=True)
-
-    class Meta:
-        verbose_name = 'Danh mục'
-        verbose_name_plural = 'Danh mục'
-
-    def __str__(self):
-        return self.name
-
-
-class Brand(models.Model):
-    name = models.CharField('Tên thương hiệu', max_length=100, unique=True)
-
-    class Meta:
-        verbose_name = 'Thương hiệu'
-        verbose_name_plural = 'Thương hiệu'
-
-    def __str__(self):
-        return self.name
-
-
 class Product(models.Model):
     name = models.CharField('Tên sản phẩm', max_length=200)
-    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='products', verbose_name='Danh mục')
-    brand = models.ForeignKey(Brand, on_delete=models.PROTECT, related_name='products', verbose_name='Thương hiệu')
     price = models.PositiveIntegerField('Giá')
     sale_price = models.PositiveIntegerField('Giá khuyến mãi', null=True, blank=True)
     short_description = models.CharField('Mô tả ngắn', max_length=300, blank=True)
