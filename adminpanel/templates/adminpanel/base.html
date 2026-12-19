@@ -69,6 +69,11 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap"
       rel="stylesheet"
     />
+    <style>
+      form label { font-weight: 600; }
+      form input:not([type="checkbox"]), form textarea { width: 100%; padding: 8px; border: 1px solid #E2E6E4; }
+      form .errorlist { color: #B91C1C; }
+    </style>
   </head>
   <body class="bg-surface text-on-surface font-body antialiased">
 {% block body %}
@@ -79,7 +84,7 @@
 
       <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg text-[18px] leading-[28px] text-primary">
         <a href="{% url 'adminpanel:dashboard' %}">Tổng quan</a>
-        <a href="#">Sản phẩm</a>
+        <a href="{% url 'adminpanel:product_list' %}">Sản phẩm</a>
         <a href="#">Bài viết</a>
         <a href="#">Liên hệ</a>
         {% if user.is_superuser %}

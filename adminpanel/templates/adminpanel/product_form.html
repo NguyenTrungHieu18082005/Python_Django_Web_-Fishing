@@ -1,200 +1,28 @@
-<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thêm sản phẩm — Quản trị Cần Câu Việt</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#0F3D3E',
-        'on-primary': '#FFFFFF',
-        'surface': '#FFFFFF',
-        'on-surface': '#1C2526',
-        'surface-divider': '#F3F5F4',
-        'on-surface-divider': '#1C2526',
-        'border': '#E2E6E4',
-        'error': '#B91C1C',
-        'on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'DEFAULT': '8px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
-        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
-        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'none': '0ms',
-      },
-      transitionDelay: {
-        'none': '0ms',
-      },
-      transitionTimingFunction: {
-        'none': 'linear',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
-</head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <div class="w-full min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+{% extends 'adminpanel/base.html' %}
+{% block title %}{{ title }}{% endblock %}
 
-      <!-- Admin Left Sidebar -->
-      <aside class="w-full md:w-[220px] shrink-0 py-2xl px-lg border-b md:border-b-0 md:border-r border-border flex flex-col items-center text-center gap-xl">
-        <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-display text-[26px] leading-[34px] font-semibold text-on-surface" data-design-text-token="display-lg">
-          Quản trị
-        </a>
+{% block content %}
+<h1 class="text-display-lg">{{ title }}</h1>
 
-        <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg">
-          <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Tổng quan</a>
-          <a href="../quan-tri-san-pham/QuanTriSanPham.html" class="font-label text-[18px] leading-[28px] font-semibold text-primary underline underline-offset-4" data-design-text-token="label-md">Sản phẩm</a>
-          <a href="../quan-tri-bai-viet/QuanTriBaiViet.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Bài viết</a>
-          <a href="../quan-tri-lien-he/QuanTriLienHe.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Liên hệ</a>
-          <a href="../dang-nhap-quan-tri/DangNhapQuanTri.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Đăng xuất</a>
-        </nav>
-      </aside>
+<form method="post" enctype="multipart/form-data" class="w-[600px] max-w-full flex flex-col gap-md" novalidate>
+  {% csrf_token %}
+  {{ form }}
 
-      <main id="them-san-pham" class="w-full max-w-[900px] min-w-0 mx-auto py-2xl px-lg md:px-xl flex flex-col items-start gap-lg text-left">
+  <h2 class="text-headline-md">Thông số kỹ thuật</h2>
+  {{ specs.management_form }}
+  {% for row in specs %}
+    <div class="flex gap-md">{{ row }}</div>
+  {% endfor %}
 
-        <!-- Page title -->
-        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">
-          Thêm sản phẩm
-        </h1>
+  <h2 class="text-headline-md">Ảnh phụ</h2>
+  {{ images.management_form }}
+  {% for row in images %}
+    <div class="flex gap-md">{{ row }}</div>
+  {% endfor %}
 
-        <!-- Single column form, 600px wide -->
-        <form class="max-w-[600px] w-full flex flex-col items-start gap-md" novalidate>
-
-          <!-- 1. Tên sản phẩm -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Tên sản phẩm
-            </label>
-            <input id="product-name" type="text" placeholder="Ví dụ: Cần Lure Shimano Bass One XT" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 2. Giá, with small red error text -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-price" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Giá
-            </label>
-            <input id="product-price" type="text" inputmode="numeric" aria-invalid="true" aria-describedby="product-price-error" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-error rounded-none tabular-nums focus:outline-none focus:border-error focus-visible:ring-2 focus-visible:ring-error">
-            <p id="product-price-error" role="alert" class="font-body text-body-md text-error" data-design-text-token="body-md">
-              Vui lòng nhập giá
-            </p>
-          </div>
-
-          <!-- 3. Giá khuyến mãi -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-sale-price" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Giá khuyến mãi
-            </label>
-            <input id="product-sale-price" type="text" inputmode="numeric" placeholder="Ví dụ: 1650000" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none tabular-nums placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 4. Mô tả ngắn -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-short-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Mô tả ngắn
-            </label>
-            <input id="product-short-desc" type="text" placeholder="Cần câu carbon nhẹ, phù hợp câu lure hồ tự nhiên" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 5. Mô tả chi tiết (textarea) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-full-desc" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Mô tả chi tiết
-            </label>
-            <textarea id="product-full-desc" rows="5" placeholder="Nhập thông tin chi tiết về sản phẩm..." class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
-          </div>
-
-          <!-- 6. Thông số kỹ thuật: 3 rows, each with name input and value input -->
-          <div class="w-full flex flex-col gap-xs">
-            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Thông số kỹ thuật
-            </span>
-            <div class="w-full flex flex-col gap-sm">
-              <div class="w-full grid grid-cols-2 gap-sm">
-                <input type="text" aria-label="Tên thông số 1" placeholder="Chiều dài" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-                <input type="text" aria-label="Giá trị thông số 1" placeholder="2m1" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              </div>
-              <div class="w-full grid grid-cols-2 gap-sm">
-                <input type="text" aria-label="Tên thông số 2" placeholder="Chất liệu" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-                <input type="text" aria-label="Giá trị thông số 2" placeholder="Carbon" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              </div>
-              <div class="w-full grid grid-cols-2 gap-sm">
-                <input type="text" aria-label="Tên thông số 3" placeholder="Trọng lượng" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-                <input type="text" aria-label="Giá trị thông số 3" placeholder="145g" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none placeholder:text-on-surface/50 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              </div>
-            </div>
-          </div>
-
-          <!-- 7. Ảnh chính (basic file input) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-main-image" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Ảnh chính
-            </label>
-            <input id="product-main-image" type="file" accept="image/*" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 8. Ảnh phụ (basic file input) -->
-          <div class="w-full flex flex-col gap-xs">
-            <label for="product-extra-images" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
-              Ảnh phụ
-            </label>
-            <input id="product-extra-images" type="file" accept="image/*" multiple class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-          </div>
-
-          <!-- 9. Checkbox "Còn hàng" and checkbox "Sản phẩm nổi bật" -->
-          <div class="w-full flex flex-col gap-sm pt-xs">
-            <label class="inline-flex items-center gap-sm cursor-pointer">
-              <input type="checkbox" checked class="h-4 w-4 border border-border rounded-none text-primary focus:ring-primary focus:ring-offset-0">
-              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Còn hàng</span>
-            </label>
-
-            <label class="inline-flex items-center gap-sm cursor-pointer">
-              <input type="checkbox" class="h-4 w-4 border border-border rounded-none text-primary focus:ring-primary focus:ring-offset-0">
-              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sản phẩm nổi bật</span>
-            </label>
-          </div>
-
-          <!-- 10. Button "Lưu" and text link "Hủy" -->
-          <div class="w-full flex items-center gap-lg pt-sm">
-            <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none" data-design-text-token="label-md">Lưu</button>
-
-            <a href="../quan-tri-san-pham/QuanTriSanPham.html" class="font-body text-body-md text-primary underline underline-offset-4" data-design-text-token="body-md">Hủy</a>
-          </div>
-
-        </form>
-
-      </main>
-
-    </div>
+  <div class="flex items-center gap-lg">
+    <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-semibold">Lưu</button>
+    <a href="{% url 'adminpanel:product_list' %}" class="text-primary underline">Hủy</a>
   </div>
-
-
-</body></html>
+</form>
+{% endblock %}

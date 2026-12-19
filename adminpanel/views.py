@@ -1,10 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
-from django.shortcuts import redirect, render
+from django.core.paginator import Paginator
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from shop.models import Product
+
 from .decorators import is_staff_user, staff_required, superuser_required
-from .forms import LoginForm, RegisterForm
+from .forms import ImageFormSet, LoginForm, ProductForm, RegisterForm, SpecFormSet
 
 
 def login_view(request):
@@ -39,3 +42,42 @@ def register(request):
 @staff_required
 def dashboard(request):
     return render(request, 'adminpanel/dashboard.html')
+
+
+@staff_required
+def product_list(request):
+    q = request.GET.get('q', '')
+    products = Product.objects.filter(name__icontains=q)
+    page = Paginator(products, 10).get_page(request.GET.get('page'))
+    return render(request, 'adminpanel/product_list.html', {'page': page, 'q': q})
+
+
+# Dùng chung cho thêm (không có pk) và sửa (có pk)
+@staff_required
+def product_form(request, pk=None):
+    product = get_object_or_404(Product, pk=pk) if pk else None
+    data, files = request.POST or None, request.FILES or None
+
+    form = ProductForm(data, files, instance=product)
+    specs = SpecFormSet(data, instance=product)
+    images = ImageFormSet(data, files, instance=product)
+
+    if form.is_valid() and specs.is_valid() and images.is_valid():
+        product = form.save()
+        specs.instance = images.instance = product
+        specs.save()
+        images.save()
+        messages.success(request, 'Đã lưu sản phẩm')
+        return redirect('adminpanel:product_list')
+    return render(request, 'adminpanel/product_form.html', {
+        'form': form, 'specs': specs, 'images': images,
+        'title': 'Sửa sản phẩm' if pk else 'Thêm sản phẩm',
+    })
+
+
+@require_POST
+@staff_required
+def product_delete(request, pk):
+    get_object_or_404(Product, pk=pk).delete()
+    messages.success(request, 'Đã xóa sản phẩm')
+    return redirect('adminpanel:product_list')

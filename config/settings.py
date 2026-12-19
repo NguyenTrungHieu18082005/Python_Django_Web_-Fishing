@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize',
     'shop',
     'adminpanel',
 ]
@@ -124,6 +125,9 @@ TIME_ZONE = 'Asia/Ho_Chi_Minh'
 USE_I18N = True
 
 USE_TZ = True
+
+# Tách hàng nghìn khi hiện giá: 1.850.000
+NUMBER_GROUPING = 3
 
 
 # Static files (CSS, JavaScript, Images)
