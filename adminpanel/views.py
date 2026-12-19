@@ -5,7 +5,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from shop.models import Post, Product, ProductImage, ProductSpec
+from shop.models import Contact, Post, Product, ProductImage, ProductSpec
 
 from .decorators import is_staff_user, staff_required, superuser_required
 from .forms import ImageFormSet, LoginForm, PostForm, ProductForm, RegisterForm, SpecFormSet
@@ -128,3 +128,26 @@ def post_delete(request, pk):
     messages.success(request, 'Đã xóa bài viết')
     return redirect('adminpanel:post_list')
 # End Blog
+
+
+@staff_required
+def contact_list(request):
+    status = request.GET.get('status', '')
+    contacts = Contact.objects.select_related('product')
+    if status == 'pending':
+        contacts = contacts.filter(is_handled=False)
+    elif status == 'done':
+        contacts = contacts.filter(is_handled=True)
+    page = Paginator(contacts, 10).get_page(request.GET.get('page'))
+    return render(request, 'adminpanel/contact_list.html', {'page': page, 'status': status})
+
+
+# Đánh dấu liên hệ là đã xử lý
+@require_POST
+@staff_required
+def contact_done(request, pk):
+    contact = get_object_or_404(Contact, pk=pk)
+    contact.is_handled = True
+    contact.save()
+    messages.success(request, 'Đã xử lý liên hệ')
+    return redirect('adminpanel:contact_list')

@@ -21,4 +21,7 @@ urlpatterns = [
     path('bai-viet/them/', views.post_form, name='post_create'),
     path('bai-viet/<int:pk>/sua/', views.post_form, name='post_edit'),
     path('bai-viet/<int:pk>/xoa/', views.post_delete, name='post_delete'),
+
+    path('lien-he/', views.contact_list, name='contact_list'),
+    path('lien-he/<int:pk>/xu-ly/', views.contact_done, name='contact_done'),
 ]

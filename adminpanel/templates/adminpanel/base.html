@@ -86,7 +86,7 @@
         <a href="{% url 'adminpanel:dashboard' %}">Tổng quan</a>
         <a href="{% url 'adminpanel:product_list' %}">Sản phẩm</a>
         <a href="{% url 'adminpanel:post_list' %}">Bài viết</a>
-        <a href="#">Liên hệ</a>
+        <a href="{% url 'adminpanel:contact_list' %}">Liên hệ</a>
         {% if user.is_superuser %}
           <a href="{% url 'adminpanel:register' %}">Thêm quản trị viên</a>
         {% endif %}

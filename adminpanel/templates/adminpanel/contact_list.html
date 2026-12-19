@@ -1,230 +1,57 @@
-<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản lý liên hệ — Quản trị Cần Câu Việt</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#0F3D3E',
-        'on-primary': '#FFFFFF',
-        'surface': '#FFFFFF',
-        'on-surface': '#1C2526',
-        'surface-divider': '#F3F5F4',
-        'on-surface-divider': '#1C2526',
-        'border': '#E2E6E4',
-        'error': '#B91C1C',
-        'on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'DEFAULT': '8px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
-        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
-        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-        'label-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'none': '0ms',
-      },
-      transitionDelay: {
-        'none': '0ms',
-      },
-      transitionTimingFunction: {
-        'none': 'linear',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
-</head>
-<body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-[1024px] bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <div class="w-full min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+{% extends 'adminpanel/base.html' %}
+{% block title %}Liên hệ{% endblock %}
 
-      <!-- Admin Left Sidebar -->
-      <aside class="w-full md:w-[220px] shrink-0 py-2xl px-lg border-b md:border-b-0 md:border-r border-border flex flex-col items-center text-center gap-xl">
-        <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-display text-[26px] leading-[34px] font-semibold text-on-surface" data-design-text-token="display-lg">
-          Quản trị
-        </a>
+{% block content %}
+<h1 class="text-display-lg">Quản lý liên hệ</h1>
 
-        <nav aria-label="Điều hướng quản trị" class="flex flex-col items-center gap-lg">
-          <a href="../quan-tri-tong-quan/QuanTriTongQuan.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Tổng quan</a>
-          <a href="../quan-tri-san-pham/QuanTriSanPham.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Sản phẩm</a>
-          <a href="../quan-tri-bai-viet/QuanTriBaiViet.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Bài viết</a>
-          <a href="../quan-tri-lien-he/QuanTriLienHe.html" class="font-label text-[18px] leading-[28px] font-semibold text-primary underline underline-offset-4" data-design-text-token="label-md">Liên hệ</a>
-          <a href="../dang-nhap-quan-tri/DangNhapQuanTri.html" class="font-body text-[18px] leading-[28px] text-primary" data-design-text-token="body-md">Đăng xuất</a>
-        </nav>
-      </aside>
+<form class="flex gap-sm">
+  <select name="status" aria-label="Trạng thái" class="w-56 border-border">
+    <option value="">Tất cả</option>
+    <option value="pending" {% if status == 'pending' %}selected{% endif %}>Chưa xử lý</option>
+    <option value="done" {% if status == 'done' %}selected{% endif %}>Đã xử lý</option>
+  </select>
+  <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-semibold">Lọc</button>
+</form>
 
-      <main id="quan-ly-lien-he" class="w-full max-w-[900px] min-w-0 mx-auto py-2xl px-lg md:px-xl flex flex-col items-start gap-lg text-left">
+<div class="w-full overflow-x-auto">
+  <table class="w-full border-t border-b border-border text-left">
+    <tr class="border-b border-border">
+      <th class="py-sm pr-md">Họ tên</th>
+      <th class="py-sm pr-md">Số điện thoại</th>
+      <th class="py-sm pr-md">Email</th>
+      <th class="py-sm pr-md">Sản phẩm quan tâm</th>
+      <th class="py-sm pr-md">Nội dung</th>
+      <th class="py-sm pr-md">Ngày gửi</th>
+      <th class="py-sm pr-md">Trạng thái</th>
+      <th class="py-sm">Thao tác</th>
+    </tr>
+    {% for contact in page %}
+      <tr class="border-b border-border">
+        <td class="py-sm pr-md">{{ contact.full_name }}</td>
+        <td class="py-sm pr-md">{{ contact.phone }}</td>
+        <td class="py-sm pr-md break-all">{{ contact.email }}</td>
+        <td class="py-sm pr-md">{{ contact.product|default:'' }}</td>
+        <td class="py-sm pr-md">{{ contact.message }}</td>
+        <td class="py-sm pr-md whitespace-nowrap">{{ contact.created_at|date:'d/m/Y' }}</td>
+        <td class="py-sm pr-md whitespace-nowrap">{% if contact.is_handled %}Đã xử lý{% else %}Chưa xử lý{% endif %}</td>
+        <td class="py-sm whitespace-nowrap text-primary">
+          {% if not contact.is_handled %}
+            <form method="post" action="{% url 'adminpanel:contact_done' contact.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="underline">Đã xử lý</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8" class="py-sm">Chưa có liên hệ nào</td></tr>
+    {% endfor %}
+  </table>
+</div>
 
-        <!-- 1. Page title -->
-        <h1 class="font-display text-display-lg text-on-surface" data-design-text-token="display-lg">
-          Quản lý liên hệ
-        </h1>
-
-        <!-- 2. One row: dropdown Trạng thái and button "Lọc" -->
-        <form class="w-full flex flex-wrap sm:flex-nowrap items-center gap-sm pt-xs">
-          <label class="w-full sm:w-56">
-            <span class="sr-only">Trạng thái</span>
-            <select id="contact-status-filter" aria-label="Trạng thái" class="w-full bg-surface text-on-surface font-body text-body-md px-sm py-sm border border-border rounded-none focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              <option value="all">Tất cả</option>
-              <option value="pending">Chưa xử lý</option>
-              <option value="done">Đã xử lý</option>
-            </select>
-          </label>
-
-          <button type="submit" class="bg-primary text-on-primary px-lg py-sm font-label text-label-md border border-primary rounded-none whitespace-nowrap" data-design-text-token="label-md">Lọc</button>
-        </form>
-
-        <!-- 3. Table with 8 rows -->
-        <div class="w-full overflow-x-auto">
-          <table class="w-full border-collapse border-t border-b border-border text-left">
-            <thead>
-              <tr class="border-b border-border">
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Họ tên</th>
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Số điện thoại</th>
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</th>
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Sản phẩm quan tâm</th>
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Nội dung</th>
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Ngày gửi</th>
-                <th scope="col" class="py-sm pr-xs font-label text-label-md text-on-surface" data-design-text-token="label-md">Trạng thái</th>
-                <th scope="col" class="py-sm font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Nguyễn Văn Minh</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0912 345 678</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">minh.nv@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Cần Lure Shimano Bass One XT</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Hỏi giá sỉ và thời gian giao</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">18/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Chưa xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap">
-                  <a href="#xu-ly-1" class="text-primary underline underline-offset-4" data-design-text-token="body-md">Đã xử lý</a>
-                </td>
-              </tr>
-
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Trần Quốc Bảo</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0987 654 321</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">bao.tran@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Máy Câu Đứng Daiwa Revros LT 2500</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Còn hàng tại Hà Nội không?</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">17/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Chưa xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap">
-                  <a href="#xu-ly-2" class="text-primary underline underline-offset-4" data-design-text-token="body-md">Đã xử lý</a>
-                </td>
-              </tr>
-
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Lê Thị Hương</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0903 112 233</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">huong.le@yahoo.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Mồi Giả Minnow Nổi 95mm</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Tư vấn màu mồi câu lóc</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">16/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Đã xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap"></td>
-              </tr>
-
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Phạm Đức Anh</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0938 445 566</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">ducanh.p@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Dây Dù PE X8 150m</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Cần tư vấn size dây 1.5</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">15/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Chưa xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap">
-                  <a href="#xu-ly-4" class="text-primary underline underline-offset-4" data-design-text-token="body-md">Đã xử lý</a>
-                </td>
-              </tr>
-
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Hoàng Văn Nam</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0975 889 900</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">nam.hoang@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Cần Tay Carbon Hoa Văn 4m5</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Hỏi chính sách bảo hành ngọn</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">14/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Đã xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap"></td>
-              </tr>
-
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Vũ Minh Tuấn</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0918 223 344</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">tuan.vu@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Máy Ngang Abu Garcia Black Max</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Có bản tay trái không ạ?</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">12/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Chưa xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap">
-                  <a href="#xu-ly-6" class="text-primary underline underline-offset-4" data-design-text-token="body-md">Đã xử lý</a>
-                </td>
-              </tr>
-
-              <tr class="border-b border-border">
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Đặng Hải Long</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0945 667 788</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">long.dang@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Hộp Đựng Phụ Kiện 2 Mặt</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Đặt 2 hộp giao nội thành</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">10/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Đã xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap"></td>
-              </tr>
-
-              <tr>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Ngô Thị Lan</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0966 778 899</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface break-all" data-design-text-token="body-md">lan.ngo@gmail.com</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Phao Câu Đài Nano Siêu Nhạy</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Nhờ báo giá bộ 5 cây phao</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">08/12/2026</td>
-                <td class="py-sm pr-xs font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Đã xử lý</td>
-                <td class="py-sm font-body text-body-md whitespace-nowrap"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 4. Page numbers as plain text links: 1 2 -->
-        <nav aria-label="Phân trang" class="flex items-center gap-md pt-xs">
-          <a href="#trang-1" aria-current="page" class="font-label text-label-md text-primary underline underline-offset-4 tabular-nums" data-design-text-token="label-md">1</a>
-          <a href="#trang-2" class="font-body text-body-md text-primary tabular-nums" data-design-text-token="body-md">2</a>
-        </nav>
-
-      </main>
-
-    </div>
-  </div>
-
-
-</body></html>
+<nav aria-label="Phân trang" class="flex gap-md text-primary">
+  {% for number in page.paginator.page_range %}
+    <a href="?status={{ status|urlencode }}&page={{ number }}" class="{% if number == page.number %}font-semibold underline{% endif %}">{{ number }}</a>
+  {% endfor %}
+</nav>
+{% endblock %}
