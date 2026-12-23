@@ -32,8 +32,8 @@ def logout_view(request):
 def register(request):
     form = RegisterForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
-        user = form.save(commit=False)   # tạo user nhưng chưa lưu vào database
-        user.is_staff = True             # cho phép vào trang quản trị
+        user = form.save(commit=False)   
+        user.is_staff = True             
         user.save()
         messages.success(request, f'Đã thêm quản trị viên {user.username}')
         return redirect('adminpanel:dashboard')
